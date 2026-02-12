@@ -3,11 +3,11 @@
 A premium, state-of-the-art REST API for managing employee records, built with Django and Django REST Framework.
 
 ## Features
-- **Premium Frontend**: Responsive dashboard with mesh gradients, glassmorphism, and micro-animations.
+- **Strict ID-Based Search**: Search functionality is now restricted specifically to the unique **Employee ID** for precise record retrieval.
+- **Premium Frontend**: Responsive dashboard with mesh gradients, glassmorphism, and smooth micro-animations.
+- **Upgraded Admin UI**: Professional, dark-themed management dashboard powered by **Django Jazzmin**.
 - **RESTful API**: Full CRUD support (Create, Read, Update, Delete).
-- **Admin Panel**: Centralized management via Django Admin.
-- **Live Sync**: Frontend automatically updates every 5 seconds.
-- **Real-time Search**: Instant client-side filtering.
+- **Live Sync**: Frontend automatically updates every 5 seconds to reflect database changes.
 - **Currency Support**: All salary values are displayed in Indian Rupees (₹).
 
 ## Setup Instructions
@@ -17,7 +17,7 @@ A premium, state-of-the-art REST API for managing employee records, built with D
 
 ### 2. Install Dependencies
 ```bash
-python -m pip install django djangorestframework django-cors-headers requests
+python -m pip install django djangorestframework django-cors-headers django-jazzmin requests
 ```
 
 ### 3. Database & Admin Setup
@@ -42,6 +42,7 @@ python manage.py runserver
 **Request:**
 ```json
 {
+    "employee_id": "EMP-101",
     "first_name": "Abhishek",
     "last_name": "Mugali",
     "email": "abhishek.m@example.com",
@@ -53,13 +54,14 @@ python manage.py runserver
 ```json
 {
     "id": 1,
+    "employee_id": "EMP-101",
     "first_name": "Abhishek",
     "last_name": "Mugali",
     "email": "abhishek.m@example.com",
     "designation": "Software Engineer",
     "salary": "75000.00",
-    "created_at": "2026-02-12T11:30:00.000Z",
-    "updated_at": "2026-02-12T11:30:00.000Z"
+    "created_at": "2026-02-12T12:00:00.000Z",
+    "updated_at": "2026-02-12T12:00:00.000Z"
 }
 ```
 
@@ -69,6 +71,7 @@ python manage.py runserver
 [
     {
         "id": 1,
+        "employee_id": "EMP-101",
         "first_name": "Abhishek",
         "last_name": "Mugali",
         "email": "abhishek.m@example.com",
@@ -78,23 +81,9 @@ python manage.py runserver
 ]
 ```
 
-### 3. Update Employee (PATCH `/api/employees/1/`)
-**Request:**
-```json
-{
-    "salary": "85000.00"
-}
-```
-**Response (200 OK):**
-```json
-{
-    "id": 1,
-    "first_name": "Abhishek",
-    "last_name": "Mugali",
-    "salary": "85000.00",
-    "updated_at": "2026-02-12T11:35:00.000Z"
-}
-```
+### 3. Search & Error State
+- **Found**: Returns the employee details for the matching `employee_id`.
+- **Not Found**: Displays "Employee details not available" in the UI.
 
 ## Postman Collection
 Import the included `employee_api_postman_collection.json` into Postman to test all endpoints instantly.

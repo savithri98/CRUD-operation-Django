@@ -17,8 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import TemplateView
+from employees.views import custom_logout
 
 urlpatterns = [
+    path('admin/logout/', custom_logout, name='custom_logout'),
     path('admin/', admin.site.urls),
     path('api/', include('employees.urls')),
     path('', TemplateView.as_view(template_name='index.html'), name='dashboard'),
